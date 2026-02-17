@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>INFOPAY | Seller Dashboard</title>
+</head>
+<body class="bg-slate-950 text-white min-h-screen">
+    <nav class="p-6 border-b border-slate-900 flex justify-between items-center max-w-7xl mx-auto">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-black">I</div>
+            <span class="font-bold tracking-tighter uppercase text-white">Info<span class="text-blue-500">Pay</span></span>
+        </div>
+        <div class="flex gap-6 text-sm font-bold">
+            <a href="{% url 'home' %}" class="text-slate-400 hover:text-white transition">Home</a>
+            <a href="{% url 'buy' %}" class="text-slate-400 hover:text-white transition">Marketplace</a>
+            <a href="{% url 'logout' %}" class="text-red-500 hover:text-red-400 transition">Logout</a>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-6 py-8">
+        
+        {% if messages %}
+        <div class="mb-8 space-y-4">
+            {% for message in messages %}
+            <div class="p-4 rounded-2xl font-bold text-sm {% if message.tags == 'error' %}bg-red-500/10 border border-red-500/50 text-red-500{% else %}bg-emerald-500/10 border border-emerald-500/50 text-emerald-500{% endif %}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+            <div class="bg-slate-900 p-8 rounded-[2.5rem] border border-slate-800 shadow-xl">
+                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Total Datasets Uploaded</p>
+                <p class="text-5xl font-black text-blue-500">{{ upload_count }}</p>
+            </div>
+            <div class="bg-slate-900 p-8 rounded-[2.5rem] border border-slate-800 shadow-xl">
+                <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Actual Earnings (Sales)</p>
+                <p class="text-5xl font-black text-green-500">₹{{ total_revenue }}</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div class="lg:col-span-2">
+                <form method="POST" enctype="multipart/form-data" class="bg-slate-900 p-10 rounded-[2.5rem] border border-slate-800 space-y-6">
+                    {% csrf_token %}
+                    <h2 class="text-2xl font-black">List New Dataset</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Dataset Title</label>
+                            <input type="text" name="title" required placeholder="e.g., Tech Salary Data" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none focus:border-blue-500">
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Price (INR)</label>
+                                <input type="number" name="price" required placeholder="499" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Category</label>
+                                <select name="category" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none">
+                                    {% for code, name in categories %} 
+                                    <option value="{{ code }}">{{ name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-[10px] font-black text-slate-500 uppercase ml-1">File Type</label>
+                                <select name="file_type" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none focus:border-blue-500">
+                                    <option value="CSV">CSV</option>
+                                    <option value="JSON">JSON</option>
+                                    <option value="PDF">PDF</option>
+                                    <option value="XLSX">Excel (XLSX)</option>
+                                    <option value="TXT">Text (TXT)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">Support Email (Required)</label>
+                            <input type="email" name="contact_email" required placeholder="contact@example.com" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none focus:border-blue-500">
+                        </div>
+
+                        <div class="border-2 border-dashed border-slate-800 p-8 rounded-2xl text-center bg-slate-950/50 hover:border-blue-500/50 transition">
+                            <input type="file" name="data_file" accept=".csv, .json, .pdf, .xlsx, .txt" required class="text-xs text-slate-400">
+                            <p class="text-[10px] text-slate-600 mt-2 font-bold uppercase tracking-tighter">Attach actual file for buyers</p>
+                        </div>
+
+                        <div>
+                            <label class="text-[10px] font-black text-slate-500 uppercase ml-1">UPI ID for Payouts</label>
+                            <input type="text" name="upi_id" required placeholder="yourname@okaxis" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none focus:border-blue-500">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 py-4 rounded-2xl font-black text-lg hover:bg-blue-500 transition shadow-lg shadow-blue-900/40">
+                        Publish Dataset
+                    </button>
+                </form>
+            </div>
+
+            <div class="bg-slate-900 p-8 rounded-[2.5rem] border border-slate-800">
+                <h3 class="text-xs font-black text-slate-500 uppercase tracking-widest mb-6">Your Active Files</h3>
+                <div class="space-y-4">
+                    {% for item in my_listings %}
+                    <div class="pb-4 border-b border-slate-800 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-sm">{{ item.title|truncatechars:18 }}</p>
+                            <div class="flex items-center gap-2 mt-1">
+                                <p class="text-[10px] text-slate-500 uppercase font-black">{{ item.get_category_display }}</p>
+                                <span class="text-[8px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded border border-slate-700 font-bold uppercase">
+                                    {{ item.file_type }}
+                                </span>
+                            </div>
+                        </div>
+                        <span class="text-blue-500 font-black text-sm">₹{{ item.price }}</span>
+                    </div>
+                    {% empty %}
+                    <p class="text-slate-600 text-sm italic">No files listed yet.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

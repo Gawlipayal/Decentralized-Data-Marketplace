@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>INFOPAY | Join the Marketplace</title>
+</head>
+<body class="bg-slate-950 text-white font-sans min-h-screen flex flex-col">
+
+    <nav class="p-8 max-w-7xl mx-auto w-full">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center font-black text-xl shadow-lg shadow-blue-500/30">I</div>
+            <span class="text-xl font-bold tracking-tighter uppercase">Info<span class="text-blue-500">Pay</span></span>
+        </div>
+    </nav>
+
+    <div class="flex-1 flex items-center justify-center px-6 pb-20">
+        <div class="w-full max-w-md">
+            <div class="bg-slate-900 border border-slate-800 p-10 rounded-[2.5rem] shadow-2xl">
+                <h1 class="text-3xl font-black mb-2">Create Account</h1>
+                <p class="text-slate-400 mb-8 text-sm">Join the peer-to-peer data economy.</p>
+
+                {% if form.errors %}
+                <div class="bg-red-500/10 border border-red-500/50 text-red-400 p-4 rounded-2xl mb-6 text-xs font-medium">
+                    <p class="font-bold mb-1 uppercase tracking-widest text-[10px]">Please correct the following:</p>
+                    
+                    {{ form.non_field_errors }}
+                    
+                    {% for field in form %}
+                        {% for error in field.errors %}
+                            <p class="flex items-center gap-2">
+                                <span class="w-1 h-1 bg-red-500 rounded-full"></span>
+                                {{ error }}
+                            </p>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <form method="POST" class="space-y-5">
+                    {% csrf_token %}
+                    
+                    <div>
+                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Username / Email</label>
+                        <input type="text" name="username" required 
+                               class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition mt-1"
+                               placeholder="Enter your unique ID">
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Password</label>
+                        <input type="password" name="password1" required 
+                               class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition mt-1"
+                               placeholder="••••••••">
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-1">Confirm Password</label>
+                        <input type="password" name="password2" required 
+                               class="w-full bg-slate-950 border border-slate-800 p-4 rounded-2xl outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition mt-1"
+                               placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" 
+                            class="w-full bg-blue-600 py-4 rounded-2xl font-black text-lg hover:bg-blue-500 transition shadow-lg shadow-blue-900/40 mt-4">
+                        Sign Up
+                    </button>
+                </form>
+
+                <div class="mt-8 text-center border-t border-slate-800 pt-8">
+                    <p class="text-slate-500 text-sm">
+                        Already have an account? 
+                        <a href="{% url 'login' %}" class="text-blue-500 font-bold hover:text-blue-400 underline underline-offset-4">Log In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://cdn.tailwindcss.com"></script><title>Login</title></head>
+<body class="bg-slate-950 text-white flex items-center justify-center min-h-screen p-6">
+    <div class="bg-slate-900 p-8 rounded-[2rem] border border-slate-800 w-full max-w-md shadow-2xl">
+        <h2 class="text-3xl font-black mb-6 text-center text-blue-500">Login</h2>
+        {% if form.non_field_errors %}
+        <div class="bg-red-500/10 border border-red-500 p-3 rounded-xl mb-4 text-red-500 text-xs text-center font-bold italic">
+            Invalid username or password.
+        </div>
+        {% endif %}
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            {% for field in form %}
+            <div>
+                <label class="text-[10px] font-bold text-slate-500 uppercase">{{ field.label }}</label>
+                <input type="{{ field.field.widget.input_type }}" name="{{ field.name }}" required
+                class="w-full bg-slate-950 border border-slate-800 p-3 rounded-xl mt-1 outline-none focus:border-blue-500 transition">
+            </div>
+            {% endfor %}
+            <button type="submit" class="w-full bg-blue-600 py-4 rounded-xl font-black text-lg mt-4 shadow-lg">Enter</button>
+        </form>
+        <p class="text-center mt-6 text-slate-500 text-sm">New? <a href="{% url 'signup' %}" class="text-blue-400 font-bold">Register</a></p>
+    </div>
+</body>
+</html>
